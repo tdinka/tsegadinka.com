@@ -435,6 +435,8 @@ a:focus-visible { outline: 2px solid var(--spot); outline-offset: 3px; }
   color: var(--ink-soft);
   margin-left: 0.25em;
 }
+/* Inside a link, keep the underline on the Latin name only. */
+a .geez { display: inline-block; margin-left: 0.5em; }
 .index__what { max-width: var(--measure); text-wrap: pretty; }
 
 @media (min-width: 760px) {
