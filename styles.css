@@ -107,15 +107,22 @@ a:focus-visible { outline: 2px solid var(--spot); outline-offset: 3px; }
   font-variant-numeric: lining-nums;
 }
 
-/* External-link arrow */
+/* External-link arrow: drawn, because phones render the arrow character as an emoji. */
 .out {
   display: inline-block;
-  font-family: var(--sans);
-  font-size: 0.8em;
-  margin-left: 0.3em;
-  vertical-align: 0.15em;
-  color: var(--spot);
+  width: 0.58em;
+  height: 0.58em;
+  margin-left: 0.32em;
+  vertical-align: 0.06em;
+  overflow: visible;
+  fill: none;
+  stroke: var(--spot);
+  stroke-width: 1.15px;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+  vector-effect: non-scaling-stroke;
 }
+.out path { vector-effect: non-scaling-stroke; }
 
 /* ---------- Masthead ---------- */
 
