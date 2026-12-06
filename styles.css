@@ -403,6 +403,51 @@ a:focus-visible { outline: 2px solid var(--spot); outline-offset: 3px; }
   .ledger__what { grid-column: 2; grid-row: 2; margin-top: 0; }
 }
 
+/* Earlier roles fold into one row. The summary is laid out like any other row,
+   and the rows inside carry on the same ledger when it is opened. */
+.ledger__row--fold { display: block; }
+.fold > summary {
+  display: grid;
+  gap: 0.6rem;
+  list-style: none;
+  cursor: pointer;
+}
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary:focus-visible { outline: 2px solid var(--spot); outline-offset: 3px; }
+.fold > summary .ledger__what { display: block; }
+.fold__cue {
+  display: block;
+  margin-top: 0.6rem;
+  font: 500 var(--t-ui)/1.4 var(--sans);
+  font-variant-numeric: lining-nums;
+}
+.fold__cue::before { content: "+"; color: var(--spot); margin-right: 0.4em; }
+.fold[open] .fold__cue::before { content: "\2212"; }
+.fold__cue > span {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: var(--link-line);
+}
+.fold > summary:hover .fold__cue { color: var(--spot); }
+.fold > summary:hover .fold__cue > span { text-decoration-color: currentColor; }
+.fold:not([open]) .fold__hide,
+.fold[open] .fold__show { display: none; }
+.fold__rows { margin-top: 1.3rem; }
+.fold__rows .ledger__row:first-child {
+  padding-top: 1.3rem;
+  border-top: 1px solid var(--hair);
+}
+
+@media (min-width: 760px) {
+  .fold > summary {
+    grid-template-columns: var(--side) minmax(0, 1fr);
+    column-gap: var(--sub-gap);
+    row-gap: 0.35rem;
+    align-items: baseline;
+  }
+}
+
 /* ---------- Working together ---------- */
 
 .lede {
@@ -426,6 +471,56 @@ a:focus-visible { outline: 2px solid var(--spot); outline-offset: 3px; }
 @media (min-width: 760px) {
   .pair { grid-template-columns: 1fr 1fr; column-gap: var(--col-gap); }
 }
+
+/* Toptal's badge, in its own colours. Sized in em so one font-size scales it;
+   16px is the size Toptal ships it at. */
+.toptal {
+  --hex: polygon(50% 0, 100% 24%, 100% 76%, 50% 100%, 0 76%, 0 24%);
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 0.375em;
+  background: #25a9ef;
+  clip-path: var(--hex);
+  font: 400 9.1px/1.2 var(--sans);
+  font-variant-numeric: lining-nums;
+}
+.toptal__face {
+  width: 12.5em;
+  padding: 1.5em 0 2.5em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5em;
+  color: #204ecf;
+  text-align: center;
+  background:
+    radial-gradient(circle at 20% -10%, #00c3ff -80%, #fff 30%),
+    radial-gradient(circle at -20% 20%, #00c3ff -80%, #fff 30%),
+    radial-gradient(circle at 70% 100%, #00c3ff -80%, #fff 30%),
+    radial-gradient(circle at 120% 80%, #00c3ff -80%, #fff 30%);
+  background-blend-mode: multiply;
+  clip-path: var(--hex);
+}
+.toptal__stars { width: 4em; }
+.toptal__title { font-size: 1.1875em; font-weight: 700; line-height: 1; }
+.toptal__rule { width: 7.5em; height: 1px; background: #25a9ef; }
+.toptal__by { margin-bottom: -0.375em; }
+.toptal__logo { width: 6.25em; }
+.toptal__cta,
+.toptal__cta:hover {
+  padding: 0.25em 1.25em;
+  border-radius: 0.375em;
+  background: #296bff;
+  color: #fff;
+  font-weight: 500;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 0.5px;
+  text-underline-offset: 2px;
+}
+.toptal__cta:hover { background: #204ecf; }
+/* Larger tap area without growing the button */
+.toptal__cta { position: relative; }
+.toptal__cta::after { content: ""; position: absolute; inset: -1.4em -0.8em; }
 
 /* ---------- Building ---------- */
 
@@ -518,7 +613,7 @@ a .geez { display: inline-block; margin-left: 0.5em; }
 
 @media print {
   body { background: #fff; font-size: 10.5pt; }
-  .mast__nav, .skip { display: none; }
+  .mast__nav, .skip, .fold:not([open]) .fold__cue { display: none; }
   .section { margin-top: 2rem; }
   .case, .ledger__row, .index__row { break-inside: avoid; }
 }
