@@ -13,8 +13,11 @@
   --serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --sans: "Amp", "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
 
-  /* Type scale: name, numbers, case titles, lede, sub-heads, body, then three small sizes */
-  --t-num: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+  /* Type scale: closing email, headline numbers, name, result figures, case titles,
+     lede, sub-heads, body, then three small sizes */
+  --t-mail: clamp(1.75rem, 8.6vw, 3.75rem);
+  --t-fig: clamp(2.5rem, 4.1vw, 2.9rem);
+  --t-result: clamp(1.6rem, 1.35rem + 0.9vw, 2rem);
   --t-sub: clamp(1.15rem, 1.08rem + 0.35vw, 1.3rem);
   --t-small: 0.92em;
   --t-ui: 0.82rem;
@@ -225,10 +228,10 @@ a:focus-visible { outline: 2px solid var(--spot); outline-offset: 3px; }
 .figures li { padding-block: 1.1rem 1.2rem; }
 .figures li + li { border-top: 1px solid var(--hair); }
 .fig {
-  font-size: var(--t-num);
+  font-size: var(--t-fig);
   line-height: 1;
-  letter-spacing: -0.025em;
-  font-weight: 400;
+  letter-spacing: -0.03em;
+  font-weight: 500;
   font-variant-numeric: lining-nums;
   white-space: nowrap;
 }
@@ -239,7 +242,7 @@ a:focus-visible { outline: 2px solid var(--spot); outline-offset: 3px; }
   vertical-align: 0.14em;
 }
 .fig__note {
-  margin-top: 0.55rem;
+  margin-top: 0.7rem;
   max-width: 22em;
   font-size: var(--t-small);
   line-height: 1.38;
@@ -304,11 +307,20 @@ a:focus-visible { outline: 2px solid var(--spot); outline-offset: 3px; }
 
 /* ---------- Selected work ---------- */
 
+.section__body:has(> .case) { counter-reset: case; }
 .case {
+  counter-increment: case;
   display: grid;
   gap: 1.5rem;
   padding-block: 1.75rem;
   border-top: 1px solid var(--hair);
+}
+/* Numbered, since the section promises three. */
+.case__meta::before {
+  content: counter(case);
+  margin-right: 0.9em;
+  font-weight: 600;
+  color: var(--spot);
 }
 .case:first-child { padding-top: 0; border-top: 0; }
 .case:last-child,
@@ -341,13 +353,13 @@ a:focus-visible { outline: 2px solid var(--spot); outline-offset: 3px; }
 }
 .case__results strong {
   display: block;
-  font-size: var(--t-sub);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  font-weight: 400;
+  font-size: var(--t-result);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  font-weight: 500;
   color: var(--ink);
   font-variant-numeric: lining-nums;
-  margin-bottom: 0.2rem;
+  margin-bottom: 0.35rem;
 }
 
 @media (min-width: 620px) and (max-width: 1099px) {
@@ -356,7 +368,7 @@ a:focus-visible { outline: 2px solid var(--spot); outline-offset: 3px; }
 @media (min-width: 1100px) {
   .case { grid-template-columns: minmax(0, 6fr) minmax(0, 3fr); column-gap: var(--col-gap); }
   /* First number sits level with the case title, with no rule above it. */
-  .case__results { padding-top: 2.2rem; }
+  .case__results { padding-top: 1.7rem; }
   .case__results li:first-child { border-top: 0; padding-top: 0; }
 }
 
@@ -472,56 +484,6 @@ a:focus-visible { outline: 2px solid var(--spot); outline-offset: 3px; }
   .pair { grid-template-columns: 1fr 1fr; column-gap: var(--col-gap); }
 }
 
-/* Toptal's badge, in its own colours. Sized in em so one font-size scales it;
-   16px is the size Toptal ships it at. */
-.toptal {
-  --hex: polygon(50% 0, 100% 24%, 100% 76%, 50% 100%, 0 76%, 0 24%);
-  display: inline-block;
-  margin-top: 1.5rem;
-  padding: 0.375em;
-  background: #25a9ef;
-  clip-path: var(--hex);
-  font: 400 9.1px/1.2 var(--sans);
-  font-variant-numeric: lining-nums;
-}
-.toptal__face {
-  width: 12.5em;
-  padding: 1.5em 0 2.5em;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5em;
-  color: #204ecf;
-  text-align: center;
-  background:
-    radial-gradient(circle at 20% -10%, #00c3ff -80%, #fff 30%),
-    radial-gradient(circle at -20% 20%, #00c3ff -80%, #fff 30%),
-    radial-gradient(circle at 70% 100%, #00c3ff -80%, #fff 30%),
-    radial-gradient(circle at 120% 80%, #00c3ff -80%, #fff 30%);
-  background-blend-mode: multiply;
-  clip-path: var(--hex);
-}
-.toptal__stars { width: 4em; }
-.toptal__title { font-size: 1.1875em; font-weight: 700; line-height: 1; }
-.toptal__rule { width: 7.5em; height: 1px; background: #25a9ef; }
-.toptal__by { margin-bottom: -0.375em; }
-.toptal__logo { width: 6.25em; }
-.toptal__cta,
-.toptal__cta:hover {
-  padding: 0.25em 1.25em;
-  border-radius: 0.375em;
-  background: #296bff;
-  color: #fff;
-  font-weight: 500;
-  text-decoration-color: currentColor;
-  text-decoration-thickness: 0.5px;
-  text-underline-offset: 2px;
-}
-.toptal__cta:hover { background: #204ecf; }
-/* Larger tap area without growing the button */
-.toptal__cta { position: relative; }
-.toptal__cta::after { content: ""; position: absolute; inset: -1.4em -0.8em; }
-
 /* ---------- Building ---------- */
 
 .index__row {
@@ -561,13 +523,16 @@ a .geez { display: inline-block; margin-left: 0.5em; }
   border-top: 3px solid var(--ink);
   margin-bottom: 1.5rem;
 }
+/* Sized off the viewport so the address always fits on one line. */
 .contact__email {
   display: inline-block;
   margin-top: 1.25rem;
-  font-size: var(--t-num);
+  font-size: var(--t-mail);
   line-height: 1.1;
-  letter-spacing: -0.022em;
+  letter-spacing: -0.03em;
   font-weight: 400;
+  white-space: nowrap;
+  text-decoration-thickness: max(1px, 0.03em);
   text-underline-offset: 0.12em;
 }
 .contact__more {
